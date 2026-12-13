@@ -43,6 +43,8 @@ python src/appendix_tables.py
 
 The benchmark runs six CPU workers. CPU inference takes milliseconds per case; total reproduction also includes data conversion, corruption and metrics. Runtime comparisons are not optimized serial latency claims.
 
+Development optima for the ablations in `selection.json` are exploratory records. Both held-out ablations inherit CER's configuration, as recorded in `test_group1.json`. The released source archive was extracted into an independent directory: all seven regression tests, source hashes, 27,000 held-out rows and recomputed summary passed; the recompiled nine-page PDF has identical text. See `results/package_validation.json`.
+
 ## Compile the paper
 
 From `paper/`, run `tectonic main.tex`, or use `pdflatex main.tex; bibtex main; pdflatex main.tex; pdflatex main.tex`. The local `cvpr.sty` and `ieeenat_fullname.bst` are the official CVPR2026-v1(latex) files. Required vector figures are in `figures/`. The bibliography is verified; actual author details remain anonymous for this coursework copy.

@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "source": "git archive extracted into independent directory",
+  "regression_tests": 7,
+  "summary_recomputed_identically": true,
+  "pdf_pages": 9,
+  "compiled_pdf_text_identical": true,
+  "source_hash_validation": "passed",
+  "heldout_rows": 27000
+}

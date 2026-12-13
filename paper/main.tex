@@ -1,0 +1,189 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[pagenumbers]{cvpr}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{array,tabularx}
+\usepackage[breaklinks,colorlinks,allcolors=blue]{hyperref}
+\graphicspath{{../figures/}{figures/}}
+\def\confName{CVPR}\def\confYear{2026}
+\title{When Not to Close a Gap: Conservative Endpoint Repair for Raster Line Art}
+\author{Anonymous Coursework Author\\ARIS-assisted experimental study\\\url{https://github.com/mf858796-dev/aris-lineart-gap-repair}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Automatically closing a break in a line drawing can also join strokes that should remain separate. We study this tradeoff in a deliberately restricted setting: repair of short, isolated missing spans in skeletonized raster sketches. We implement a training-free conservative endpoint repair rule combining directional agreement, ambiguity-margin abstention, and obstacle/contact rejection. The components are established ideas; the contribution is a source-disjoint, fully reproducible comparison that separates recovery from unintended edits. On 300 held-out QuickDraw sketches with three deletion radii and three corruption seeds, the study evaluates 8,100 induced gaps in 2,700 damaged images, alongside 300 intact controls. Conservative repair achieves 93.74\% exact-pair F1 versus 92.55\% for a development-tuned tangent baseline; the paired source-level bootstrap interval for the difference is [0.51, 1.86] percentage points. However, the conservative method does not dominate precision, still modifies 20\% of intact drawings, and recovers only 66.28\% of removed reference pixels. Global matching provides no measured gain over greedy selection at the selected baseline setting. We analyze these positive and negative findings, publish all valid per-case results and configurations, and explicitly limit conclusions to controlled dropout repair rather than natural-scan restoration or general vectorization.
+\end{abstract}
+
+\section{Introduction}
+Line art is compact because its marks and their relationships carry much of the visual information. Recovering a missing mark is therefore not just a pixel-filling problem. A short bridge can reconnect a deliberately interrupted contour, but an equally short bridge can incorrectly merge two independent strokes. For editing, recoloring, or graph-based processing, the latter error can be more consequential than its small image-space footprint.
+
+Research on line drawing vectorization has long recognized the importance of geometry, junctions, and connectivity \cite{fidelity,polyvector,keypoint,deepvec}. Recent work separates geometric reconstruction from routing strokes through junctions \cite{involution}. Intended connectivity is also a distinct inference problem, addressed directly by SketchConnectivity \cite{sketchconnectivity}. These works motivate the present study, but also establish its boundary: endpoint connection is not a new research concept, and our simple local method is not a substitute for learned perceptual connectivity.
+
+We ask a narrower empirical question: \emph{how much can conservative local acceptance improve restoration of known missing interior spans, and what damage remains on drawings that should not be edited?} To answer it, we compare distance-based, tangent-based, mutual-best, global matching, morphological, and conservative approaches using the same observed rasters. Reference geometry is used to construct and evaluate the benchmark, never as an input to repair inference.
+
+The experiment is intentionally small enough to reproduce on a CPU. It uses 400 public hand-drawn sketches, of which 100 are development sources and 300 are held-out sources. Degradation creates missing spans with known endpoint pairs. This yields exact, auditable targets without treating a different model's output as ground truth. It also introduces an important restriction: the generated gaps are isolated simple-path deletions, not a representative sample of all natural scanning defects.
+
+The main finding is a qualified improvement. Conservative endpoint repair (CER) raises aggregate pair F1 by 1.19 percentage points over a tuned tangent baseline. Its obstacle/contact safeguards provide a clearer benefit than ambiguity abstention alone. Yet independently tuned operating points trade precision against recall, and the method still edits one fifth of intact sources. A high pair score also does not guarantee recovery of the deleted curve's exact geometry. These limitations are part of the result, rather than exceptions removed from the evaluation.
+
+Our contributions are (1) a transparent, training-free repair implementation with editable SVG export; (2) a source-disjoint benchmark protocol and complete per-case audit, including intact controls; and (3) component, operating-point, and uncertainty analyses that expose when simpler selection is sufficient. We make no state-of-the-art or conference-acceptance claim. The paper is coursework formatted with the CVPR 2026 author kit.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.92\textwidth]{method.pdf}
+\caption{Conservative endpoint repair. Candidate pairs are proposed from observed raster endpoints, evaluated using local tangent alignment, and filtered by ambiguity and obstacle/contact conditions. A final straight bridge adds editable geometry. This is an explanatory schematic, not an experimental sample.}
+\label{fig:method}
+\end{figure*}
+
+\section{Related Work}
+\paragraph{Raster evidence and vector geometry.}
+Classical edge localization \cite{canny} produces image-space evidence; boundary tracing such as Potrace \cite{potrace} represents binary regions by outlines. Neither automatically identifies the intended pairing of centerline endpoints. Fidelity--simplicity optimization \cite{fidelity}, PolyVector fields \cite{polyvector}, keypoint-driven reconstruction \cite{keypoint}, and implicit extraction \cite{deepvec} address richer geometric and topological problems. Our input is already skeletonized, and our output uses straight bridge segments; we do not evaluate complete curve reconstruction.
+
+\paragraph{Intended connectivity.}
+SketchConnectivity predicts viewer-perceived connections with local and global information \cite{sketchconnectivity}. This is close prior work and a stronger semantic task than our controlled restoration. Contour completion also has a long history, including stochastic completion fields \cite{williams1997stochastic}. Our geometric filters and endpoint matching should therefore be understood as established ingredients under a restricted protocol. We do not reproduce SketchConnectivity's learned system or claim to outperform it. Its official dataset archive was unavailable during this study; availability checks and annotation-format inspection are logged in the repository. We do not convert that absence into an invented real-data result.
+
+\paragraph{Structured sketches and rendering.}
+QuickDraw/SketchRNN supplies public human-drawn vector trajectories \cite{sketchrnn}. These trajectories make it possible to render a clean reference and remove known spans. Differentiable vector rendering \cite{diffvg} and layer-wise vectorization \cite{live} solve different representation and optimization problems. Our SVG export simply traces chains in the repaired raster graph; it does not recover original pen order, smooth parametric curves, or hidden layers. Modern vectorizers and generative models are consequently context, not misleadingly weak or incompatible numerical baselines.
+
+\section{Conservative Endpoint Repair}
+\subsection{Observed Representation and Candidates}
+Let $S\subset\mathbb{Z}^2$ be a binary, one-pixel skeleton. We use eight-neighbor adjacency and identify endpoints with degree one. All repair methods preserve observed foreground pixels. For each endpoint $p_i$, we trace at most eight steps until a branch or ambiguous continuation. The outward unit tangent $t_i$ points from the mean of the latter half of that trace toward $p_i$. Traces with fewer than three points do not provide a valid tangent.
+
+For candidate endpoints at distance $1<d_{ij}\leq D$, define
+\begin{equation}
+u_{ij}=\frac{p_j-p_i}{d_{ij}},\qquad
+a_{ij}=\min\{t_i^\top u_{ij},-t_j^\top u_{ij}\},
+\end{equation}
+and the confidence
+\begin{equation}\label{eq:score}
+q_{ij}=\max(0,a_{ij})^2\exp\!\left(-\frac{d_{ij}}{2D}\right).
+\end{equation}
+Directional candidates require $a_{ij}\geq0.5$ and $q_{ij}\geq\tau$. These values are heuristic scores, not calibrated probabilities. The distance baseline ignores tangent validity and greedily accepts shortest available pairs, using each endpoint at most once.
+
+\subsection{Conservative Acceptance}
+CER first rejects a straight proposal if its interior intersects a one-pixel dilation of existing foreground. The interior excludes positions within 2.5 pixels of either endpoint, so attachment to the host stroke is permitted. This gate addresses obvious interference with nearby lines, but cannot resolve semantic ambiguity.
+
+For each surviving edge $e=(i,j)$, let $c_e$ be the highest score of another edge sharing either endpoint, or zero if no competitor exists. The ambiguity condition is
+\begin{equation}\label{eq:margin}
+q_e-c_e\geq m,\qquad m=0.05.
+\end{equation}
+Candidate competition is evaluated after the absolute-score and obstacle gates. Accepted edges are ordered by descending score, with endpoint indices breaking ties. A proposal is discarded if it intersects an already selected bridge in continuous coordinates or makes eight-connected contact with its rasterization. Both tests matter: diagonal segments can cross at a half-pixel without sharing a raster pixel.
+
+Finally, straight raster segments are added between accepted endpoints. For editable export, we trace eight-connected graph chains, terminating at junctions and recording loops as polylines. This creates an SVG representation of the repaired support, without claiming artist-intended routing or stroke order.
+
+\subsection{Why Global Matching Can Be Unnecessary}
+If $m>0$, two retained edges cannot share an endpoint. Otherwise, each would have to exceed the other's score by at least $m$, which would imply $0\geq2m$. Thus the positive-margin graph has degree at most one. Its endpoint selection requires no global matching solver. This elementary property is useful for implementation, but is not a new general matching theorem.
+
+We nevertheless include maximum-weight matching as a baseline, with weights $\max(\epsilon,q_{ij}-\tau)$ and no ambiguity-margin gate. It is also used in the no-margin ablation, where competing endpoints remain possible. The unmodified conservative method uses deterministic local selection after Eq.~\eqref{eq:margin}. Any measured improvement must be attributed to candidate filtering and the operating point, not to a supposedly novel global optimizer.
+
+\section{Experimental Protocol}
+\subsection{Sources, Splits, and Controlled Deletions}
+We retrieve the first 80 recognized records from each of five QuickDraw simplified streams: bicycle, butterfly, cat, fish, and flower \cite{googlequickdraw}. Only drawing IDs, category labels, and trajectories are retained. QuickDraw is distributed under CC BY 4.0; attribution and data hashes accompany the code. Prefix sampling is reproducible, but not a uniform sample of the full collection.
+
+Within each category, IDs are ordered by SHA256 of a fixed split prefix and the source ID. Twenty sources are assigned to development and sixty to test. All corruptions of a source remain in its partition. We render trajectories on a $256\times256$ grid, with fixed padding and scale, and skeletonize the result. The predictor sees this raster, not the original vector sequence.
+
+Deletion centers are randomly ordered degree-two reference pixels away from original endpoints and junctions. A disk of radius $r\in\{2,4,6\}$ is accepted only when it removes one connected open path whose foreground pixels all have reference degree two, and creates exactly two local new endpoints. Accepted centers are at least 36 pixels apart. No predictor confidence or outcome is used to accept a site. Rejected-site counts and the complete target coordinates are saved for every case.
+
+Each test source receives three accepted deletions for each radius and corruption seed in $\{0,1,2\}$. All 2,700 damaged test cases have three targets, totaling 8,100 induced gaps. An additional 300 controls retain the intact reference. These are not 3,000 statistically independent original drawings: uncertainty estimates cluster all cases by the 300 source IDs.
+
+\subsection{Baselines, Selection, and Ablations}
+The main comparison includes no repair; oriented closing; distance greedy; tangent greedy; maximum-weight matching; mutual-best selection; and CER. Closing is the union of four line-oriented structuring-element results (horizontal, vertical, and both diagonals), preserving observed pixels. A disk closing was rejected during development sanity checks because ideal one-pixel strokes make it ineffective. This is a disclosed baseline design choice, not a claim to reproduce all morphology-based repair systems.
+
+For tangent methods, the same endpoint extraction and straight interpolation are used. Mutual best retains a pair only if it is each endpoint's highest-scoring eligible neighbor. We evaluate two CER ablations: removing the margin gate, and removing the combined existing-obstacle and selected-bridge contact/crossing safeguards. The latter is a combined ablation and cannot isolate each safeguard individually.
+
+Development evaluates $D\in\{14,18,22\}$ and $\tau\in\{0.05,0.25,0.45\}$, using all three radii and seed zero. Tangent support, minimum cosine, and margin are fixed. Closing radii are 3, 5, and 7 for the respective grid distances. Each standalone method uses its highest-development-F1 setting, with deterministic first-best tie handling. Ablations inherit CER's configuration. No test result chooses the headline setting. Selected settings and all nine development configurations are included in the appendix and repository.
+
+\subsection{Metrics, Statistics, and Runtime}
+For explicit endpoint methods, a prediction is an unordered pair of observed endpoint coordinates. A true positive exactly matches an induced target pair; other pairs are false positives, and unconnected targets are false negatives. We aggregate counts before computing precision, recall, and F1. This exact-coordinate rule is appropriate for shared deterministic endpoint extraction, but not a general localization-tolerance protocol.
+
+For closing, we infer a restricted set of endpoint pairs from connected added-pixel components adjacent to observed endpoints. This can miss endpoint-to-interior contacts, so its pair score is only a restricted proxy. Universal metrics additionally report changed intact images, off-reference added pixels, pixel F1, and component-count error. We do not equate morphological pair FP with every harmful edit.
+
+Repair-only pixel precision and recall use only newly added and deliberately removed pixels, respectively. They expose errors concealed by full-image overlap, which is dominated by preserved input. Counts of connected components are a coarse diagnostic, not full topology: different errors can cancel in a scalar count.
+
+We use 2,000 paired bootstrap resamples of source IDs, retaining all nine damaged cases per sampled source. The reported interval is a percentile interval for the micro-F1 difference. It captures variation across these sampled sources, not uncertainty over arbitrary natural-scan domains. Runtime is measured around each method's inference, excluding corruption, reference-based metrics, disk I/O, and SVG export. Closing time includes extraction of its inferred endpoint-pair proxy and is not pure morphological-operation latency. Reported medians come from six concurrent CPU workers on the same Windows/AMD system and are not single-thread latency benchmarks. No model is trained and no GPU inference is required.
+
+\begin{table*}[t]
+\centering\small\input{table_main}
+\caption{Held-out results: 2,700 damaged cases per method and 300 intact controls. P, R, F1, pixel F1, and intact edits are percentages; FP/img is pair false positives per damaged image. Standalone methods are independently development-tuned; ablations inherit CER settings. Closing's inferred pair scores are restricted proxies, so universal harm metrics must also be considered.}
+\label{tab:main}
+\end{table*}
+
+\section{Results and Analysis}
+\subsection{Recovery Improves, but Precision Does Not Dominate}
+Table~\ref{tab:main} reports every main method and ablation. CER reaches 93.74\% pair F1 versus 92.55\% for tangent greedy and mutual best. The paired source-bootstrap difference is 1.19 percentage points, with a 95\% interval [0.51, 1.86]. The distance baseline recovers many targets but makes substantially more false connections, yielding 73.63\% F1.
+
+The independently tuned comparison is not uniform dominance. CER has 91.51\% precision, slightly below the tangent baseline's 91.89\%, and produces 0.267 versus 0.247 false pairs per damaged image. Its higher 96.09\% recall, compared with 93.22\%, accounts for the F1 gain. CER uses $D=18,\tau=0.05$, whereas the tangent baseline selects $D=14,\tau=0.25$. This difference prevents attributing all headline gains solely to one filter.
+
+At the selected tangent setting, greedy, global matching, and mutual-best methods produce identical aggregate counts. Global optimization is therefore unnecessary for the measured baseline operating point. This is an observed equality on this benchmark, not a proof that those methods agree on arbitrary candidate graphs.
+
+\subsection{Ablations and Operating Points}
+Removing the margin yields 93.53\% F1; its paired difference from CER has interval [0.011, 0.490] percentage points. The effect is small and concentrated in false connections. Removing the combined obstacle/contact safeguards yields 92.72\% F1, with a difference interval [0.506, 1.588]. These common-configuration comparisons offer stronger component evidence than comparing independently tuned methods alone.
+
+Figure~\ref{fig:curves} also shows a held-out operating-point sweep at common geometry ($D=18$), radius four, and seed zero. Thresholds are fixed at 0.0 through 0.8 in increments of 0.1. The sweep is descriptive and does not select the headline operating point. Linear interpolation at 80\% recall gives precision 97.08\% for CER and 96.47\% for tangent/mutual selection. This modest difference is not a uniform precision--recall dominance claim, and interpolation is not an extra observed experiment or an inferential significance test.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{operating_points.pdf}
+\caption{Descriptive confidence sweep on 300 held-out radius-four, seed-zero cases using common geometry. Points are actual threshold evaluations; connecting lines aid reading. Headline settings remain development-selected. Tangent and mutual-best curves nearly overlap and are identical from threshold 0.3 upward.}
+\label{fig:curves}
+\end{figure}
+
+\subsection{Severity, Categories, and Intact Controls}
+Figure~\ref{fig:severity} and the appendix show severity results. CER's F1 is 94.11\%, 93.77\%, and 93.35\% at radii two, four, and six, respectively. The largest improvement over the tuned tangent method occurs at radius six, where the shorter baseline distance limit constrains recovery. This is partly an operating-range effect, not evidence of learned long-range semantic reasoning.
+
+The gain is not uniform across categories. Bicycle slightly favors the tangent baseline (90.93\% versus CER's 90.80\%), while cat, fish, flower, and butterfly favor CER. All category results are included rather than selecting only favorable classes.
+
+Intact controls reveal persistent harm. CER changes 20.00\% of intact drawings, tangent changes 21.00\%, and distance greedy changes 76.33\%. The no-obstacle/contact ablation changes 25.67\%. Abstention and safeguards reduce some unintended edits but do not provide reliable preservation. A system with access to task intent or human confirmation may still be necessary before automatic editing.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{severity.pdf}
+\caption{Exact-pair F1 versus deletion radius. Methods retain their independently development-selected settings. Each radius includes 900 damaged cases from the same 300 sources; points are correlated across radii.}
+\label{fig:severity}
+\end{figure}
+
+\subsection{Correct Pairs Are Not Correct Curves}
+No repair already reaches 98.80\% full-image pixel F1 while recovering no target pairs. Conversely, CER's full-image pixel F1 is 99.17\%, slightly below the tangent baseline's 99.18\%. These numbers show why full-image overlap alone is a weak measure of the repair task.
+
+CER's repair-only pixel precision is 64.52\%, and its removed-pixel recall is 66.28\%. Straight interpolation can connect the correct endpoints while cutting across a curved missing span. Pair correctness therefore does not certify geometric reconstruction, smoothness, or artist-intended route identity. The appendix reports these metrics for all methods, including failed morphology settings.
+
+Figure~\ref{fig:examples} illustrates one success, one false-bridge case, and one missed-gap case. Examples are selected post hoc by a deterministic rule: the lexicographically first source ID satisfying each condition at radius four and seed zero. This is transparent diagnostic selection, not random sampling or a success-rate estimate. Source IDs and case metrics are saved with the figures.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.88\textwidth]{qualitative.pdf}
+\caption{Held-out diagnostic examples selected by a disclosed deterministic post-hoc rule. Rows show a complete pair-recovery success, a false-bridge case, and a missed gap. The tangent method and CER use their respective development-selected settings. References are used for evaluation only. QuickDraw source drawings are CC BY 4.0.}
+\label{fig:examples}
+\end{figure*}
+
+\section{Limitations and Reproducibility}
+The task is controlled dropout repair in already skeletonized sketches. Eligibility excludes junction neighborhoods and ambiguous multi-component deletions. It cannot establish robustness to faint ink, textured paper, wide strokes, natural gaps, extraction errors, or complex junction reconstruction. Prefix-sampled categories may not represent QuickDraw as a whole. Exact endpoint scoring also assumes the same raster localization convention across methods.
+
+The study does not compare against every learned vectorizer or connectivity predictor. SketchConnectivity's task and supervision are different, and its unavailable official archive prevents an honest numerical reproduction here. We record that failure explicitly rather than substituting another model's predictions as ground truth. Extending the study requires accessible real-gap annotations and an agreed treatment of ambiguous intended connections.
+
+Our method uses straight segments and local tangents. It lacks semantic object information and can join genuinely separate collinear strokes. It is also slower than the simplest baseline in this implementation: median damaged-image inference is 4.18 ms for CER and 1.80 ms for tangent greedy under concurrent execution. These are limited implementation observations, not optimized speed claims.
+
+The repository includes source IDs, rendered-data generation, all valid per-case result CSVs, corruption targets and rejection counters, the development grid, frozen settings, bootstrap code, vector exports, and figure scripts. Earlier development results affected by a corruption bug were excluded, and the reason and fix were logged before any held-out run. Regression checks cover the deleted-cycle defect, intact morphology harm, and subpixel bridge crossings.
+
+ARIS's experiment-plan, experiment-bridge, and review-loop instructions were archived from a pinned upstream revision. A fresh same-family reviewer audited the protocol and code, resulting in corrections before held-out execution. This is recorded as provisional same-family review, not cross-family acceptance. All numerical results in this paper are produced by the released local experiments; no external review score is represented as a factual grade from the course staff.
+
+\section{Conclusion}
+Conservative local filtering can improve controlled endpoint-pair recovery, but its benefits must be read alongside precision, unintended edits, and geometric fidelity. The measured gain over a tuned tangent baseline is modest, global matching adds no measured benefit at the chosen operating point, and one fifth of intact sketches are still changed. The result supports selective repair as a useful diagnostic component rather than a complete restoration solution. Future work should prioritize real-gap annotation, uncertainty about artist intent, and curved reconstruction before making broader vectorization claims.
+
+{\small\bibliographystyle{ieeenat_fullname}\bibliography{references}}
+\clearpage\onecolumn\appendix
+\section{Complete Experimental Tables}
+All tables below use the same frozen held-out experiment. Percentages are reported for P/R/F1. Runtime excludes I/O, SVG export, corruption and metric computation. Six CPU workers run concurrently; medians are not guaranteed single-thread wall latency. Exact-pair results for morphological closing remain the restricted proxy described in the main paper.
+
+\begin{center}\small\input{table_category}\captionof{table}{Exact-pair F1 by source category; each cell aggregates 60 sources, three radii and three corruption seeds.}\end{center}
+\begin{center}\small\input{table_geometry}\captionof{table}{Repair-only pixel P/R (percent), off-reference pixels per damaged image, mean absolute component-count error, and median inference milliseconds. The no-repair repair-pixel entries are zero by convention because nothing is added. Closing timing includes its inferred-pair adapter.}\end{center}
+\begin{center}\small\input{table_severity}\captionof{table}{Exact-pair F1 by deletion radius (percent).}\end{center}
+\begin{center}\small\input{table_ci}\captionof{table}{Paired 95\% percentile bootstrap intervals for CER minus each comparator, in F1 percentage points; 2,000 source-ID resamples, seed 726.}\end{center}
+\clearpage
+\section{Development Selection and Audit}
+\begin{center}\small\input{table_params}\captionof{table}{Development-selected settings. Parameters unused by a method are shown only to identify the shared configuration file: distance ignores tangent threshold/margin; closing uses its line-kernel radius. CER's margin is fixed at 0.05; ablations inherit its full configuration.}\end{center}
+\begin{center}\small\input{table_grid}\captionof{table}{Full development F1 grid for representative selection methods (percent), using 100 source-disjoint development drawings, all three radii, and corruption seed zero. Configuration names encode distance and threshold. Other methods' complete per-case development outputs are in the repository.}\end{center}
+
+The accepted test corruption consists of 8,100 sites from 9,409 examined proposals. Rejections comprise 1,247 sites near a prior cut, 60 disconnected removals, and two non-simple-path removals. No test case has zero targets. The total eligible-site count across cases is 1,712,157; this is a count of possible raster locations across repeated corruptions, not independent drawings. Every case logs eligibility, examination, rejection, accepted centers, and target pairs.
+
+\paragraph{Dataset privacy and attribution.}
+Only public QuickDraw geometry, category and drawing IDs are distributed. Original geographic and timestamp metadata are omitted. No private textile scans from the author's workspace are published. The included subset remains subject to QuickDraw's CC BY 4.0 attribution requirements; code licensing is separate from data licensing.
+
+\paragraph{Reproduction.}
+Install the documented Python environment, run \texttt{src/prepare\_data.py}, then \texttt{src/run\_suite.py dev} and \texttt{src/run\_suite.py test}. Run \texttt{src/sweep.py}, \texttt{src/analyze.py}, \texttt{src/qualitative.py}, and \texttt{src/appendix\_tables.py} to regenerate analyses and figures. Development selection must precede held-out execution. Input hashes and core-source hashes are retained with the experimental artifacts. Results should be recomputed rather than inferred from the manuscript's rounded values.
+\end{document}

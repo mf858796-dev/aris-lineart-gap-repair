@@ -1,0 +1,15 @@
+\begin{tabular}{lrrrrrr}
+\toprule
+Method & P & R & F1 & FP/img & Pixel F1 & Intact edit \\
+\midrule
+No repair & -- & 0.00 & 0.00 & 0.000 & 98.80 & 0.00 \\
+Oriented closing & 13.83 & 27.32 & 18.36 & 5.107 & 60.75 & 100.00 \\
+Distance greedy & 59.91 & 95.49 & 73.63 & 1.917 & 98.73 & 76.33 \\
+Tangent greedy & 91.89 & 93.22 & 92.55 & 0.247 & 99.18 & 21.00 \\
+Global matching & 91.89 & 93.22 & 92.55 & 0.247 & 99.18 & 21.00 \\
+Mutual best & 91.89 & 93.22 & 92.55 & 0.247 & 99.18 & 21.00 \\
+Conservative (CER) & 91.51 & 96.09 & 93.74 & 0.267 & 99.17 & 20.00 \\
+CER w/o margin & 91.10 & 96.09 & 93.53 & 0.281 & 99.16 & 20.67 \\
+CER w/o obstacle/contact & 89.61 & 96.06 & 92.72 & 0.334 & 99.13 & 25.67 \\
+\bottomrule
+\end{tabular}

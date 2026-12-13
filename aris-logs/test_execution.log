@@ -1,0 +1,4 @@
+test_group0.csv {'none': 0.0, 'distance': 0.7174991883493345}
+test_group1.csv {'closing': 0.17443051942933713, 'conservative': 0.9329337728498651, 'no_margin': 0.9305912596401028, 'no_obstacle': 0.921755612154238}
+test_group2.csv {'tangent': 0.9213592825330974, 'matching': 0.9213592825330974, 'mutual': 0.9213592825330974}
+HELD-OUT RUN COMPLETE

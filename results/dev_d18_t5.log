@@ -1,0 +1,7 @@
+50/300 images, 1.4s
+100/300 images, 1.9s
+150/300 images, 2.2s
+200/300 images, 2.6s
+250/300 images, 3.1s
+300/300 images, 3.6s
+{'split': 'dev', 'source_count': 100, 'image_count': 300, 'config': {'max_distance': 18.0, 'tangent_steps': 8, 'min_cosine': 0.5, 'threshold': 0.05, 'margin': 0.05, 'closing_radius': 5}, 'radii': [2, 4, 6], 'seeds': [0], 'methods': ['none', 'closing', 'distance', 'tangent', 'matching', 'mutual', 'conservative', 'no_margin', 'no_obstacle'], 'wall_seconds': 3.66906476020813, 'arguments': {'split': 'dev', 'limit': 0, 'workers': 6, 'config': 'configs\\d18_t5.json', 'output': 'results\\dev_d18_t5.csv', 'radii': '2,4,6', 'seeds': '0', 'intact': False, 'methods': 'none,closing,distance,tangent,matching,mutual,conservative,no_margin,no_obstacle', 'examples': False}, 'predictor_input': 'observed raster only', 'protocol': 'v2-simple-path-audited', 'source_hashes': {'repair.py': '3d0f88f54461a36424b45f7f3d3664711a4e3e7d37aba71fc456729d9225c8ad', 'benchmark.py': 'ccc3ceca6085f22f8ee55a95ad76ae250c32d14ba014d1c68ad332302562f491', 'prepare_data.py': 'e1348de978260686a7f19d18a1b097ff849492011fab9470db885667b8242bf9'}}

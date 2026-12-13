@@ -1,0 +1,29 @@
+{
+  "rule": "deterministic post-hoc illustration: lexicographically first source ID per success/fp/fn condition, radius4 seed0",
+  "cases": [
+    {
+      "label": "Success",
+      "key_id": "4504799846334464",
+      "category": "cat",
+      "tp": 3,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "label": "False bridge",
+      "key_id": "4552848048128000",
+      "category": "cat",
+      "tp": 3,
+      "fp": 2,
+      "fn": 0
+    },
+    {
+      "label": "Missed gap",
+      "key_id": "4631266479570944",
+      "category": "flower",
+      "tp": 2,
+      "fp": 0,
+      "fn": 1
+    }
+  ]
+}

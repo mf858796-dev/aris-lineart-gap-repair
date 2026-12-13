@@ -1,0 +1,10 @@
+{
+  "backend": "codex",
+  "transport": "native collaboration.spawn_agent",
+  "requested_model": "gpt-6-astra",
+  "requested_effort": "xhigh",
+  "reported_model": null,
+  "reported_model_note": "Native tool does not return independent model identity metadata; requested configuration is logged, not inferred.",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional"
+}

@@ -1,0 +1,261 @@
+{
+  "protocol": "held-out descriptive operating-point sweep, common geometry; radius4 seed0, 300 sources; no test-selected headline settings",
+  "fixed_geometry": {
+    "max_distance": 18.0,
+    "tangent_steps": 8,
+    "min_cosine": 0.5,
+    "threshold": 0.05,
+    "margin": 0.05,
+    "closing_radius": 5
+  },
+  "points": [
+    {
+      "method": "tangent",
+      "threshold": 0.0,
+      "tp": 869,
+      "fp": 108,
+      "fn": 31,
+      "precision": 0.8894575230296827,
+      "recall": 0.9655555555555555
+    },
+    {
+      "method": "mutual",
+      "threshold": 0.0,
+      "tp": 869,
+      "fp": 106,
+      "fn": 31,
+      "precision": 0.8912820512820513,
+      "recall": 0.9655555555555555
+    },
+    {
+      "method": "conservative",
+      "threshold": 0.0,
+      "tp": 869,
+      "fp": 80,
+      "fn": 31,
+      "precision": 0.9157007376185459,
+      "recall": 0.9655555555555555
+    },
+    {
+      "method": "tangent",
+      "threshold": 0.1,
+      "tp": 869,
+      "fp": 108,
+      "fn": 31,
+      "precision": 0.8894575230296827,
+      "recall": 0.9655555555555555
+    },
+    {
+      "method": "mutual",
+      "threshold": 0.1,
+      "tp": 869,
+      "fp": 106,
+      "fn": 31,
+      "precision": 0.8912820512820513,
+      "recall": 0.9655555555555555
+    },
+    {
+      "method": "conservative",
+      "threshold": 0.1,
+      "tp": 869,
+      "fp": 80,
+      "fn": 31,
+      "precision": 0.9157007376185459,
+      "recall": 0.9655555555555555
+    },
+    {
+      "method": "tangent",
+      "threshold": 0.2,
+      "tp": 867,
+      "fp": 104,
+      "fn": 33,
+      "precision": 0.8928939237899073,
+      "recall": 0.9633333333333334
+    },
+    {
+      "method": "mutual",
+      "threshold": 0.2,
+      "tp": 867,
+      "fp": 102,
+      "fn": 33,
+      "precision": 0.8947368421052632,
+      "recall": 0.9633333333333334
+    },
+    {
+      "method": "conservative",
+      "threshold": 0.2,
+      "tp": 867,
+      "fp": 77,
+      "fn": 33,
+      "precision": 0.9184322033898306,
+      "recall": 0.9633333333333334
+    },
+    {
+      "method": "tangent",
+      "threshold": 0.30000000000000004,
+      "tp": 850,
+      "fp": 87,
+      "fn": 50,
+      "precision": 0.9071504802561366,
+      "recall": 0.9444444444444444
+    },
+    {
+      "method": "mutual",
+      "threshold": 0.30000000000000004,
+      "tp": 850,
+      "fp": 87,
+      "fn": 50,
+      "precision": 0.9071504802561366,
+      "recall": 0.9444444444444444
+    },
+    {
+      "method": "conservative",
+      "threshold": 0.30000000000000004,
+      "tp": 850,
+      "fp": 64,
+      "fn": 50,
+      "precision": 0.9299781181619255,
+      "recall": 0.9444444444444444
+    },
+    {
+      "method": "tangent",
+      "threshold": 0.4,
+      "tp": 834,
+      "fp": 62,
+      "fn": 66,
+      "precision": 0.9308035714285714,
+      "recall": 0.9266666666666666
+    },
+    {
+      "method": "mutual",
+      "threshold": 0.4,
+      "tp": 834,
+      "fp": 62,
+      "fn": 66,
+      "precision": 0.9308035714285714,
+      "recall": 0.9266666666666666
+    },
+    {
+      "method": "conservative",
+      "threshold": 0.4,
+      "tp": 834,
+      "fp": 46,
+      "fn": 66,
+      "precision": 0.9477272727272728,
+      "recall": 0.9266666666666666
+    },
+    {
+      "method": "tangent",
+      "threshold": 0.5,
+      "tp": 812,
+      "fp": 45,
+      "fn": 88,
+      "precision": 0.9474912485414235,
+      "recall": 0.9022222222222223
+    },
+    {
+      "method": "mutual",
+      "threshold": 0.5,
+      "tp": 812,
+      "fp": 45,
+      "fn": 88,
+      "precision": 0.9474912485414235,
+      "recall": 0.9022222222222223
+    },
+    {
+      "method": "conservative",
+      "threshold": 0.5,
+      "tp": 812,
+      "fp": 34,
+      "fn": 88,
+      "precision": 0.9598108747044918,
+      "recall": 0.9022222222222223
+    },
+    {
+      "method": "tangent",
+      "threshold": 0.6000000000000001,
+      "tp": 756,
+      "fp": 31,
+      "fn": 144,
+      "precision": 0.9606099110546379,
+      "recall": 0.84
+    },
+    {
+      "method": "mutual",
+      "threshold": 0.6000000000000001,
+      "tp": 756,
+      "fp": 31,
+      "fn": 144,
+      "precision": 0.9606099110546379,
+      "recall": 0.84
+    },
+    {
+      "method": "conservative",
+      "threshold": 0.6000000000000001,
+      "tp": 756,
+      "fp": 25,
+      "fn": 144,
+      "precision": 0.967989756722151,
+      "recall": 0.84
+    },
+    {
+      "method": "tangent",
+      "threshold": 0.7000000000000001,
+      "tp": 627,
+      "fp": 16,
+      "fn": 273,
+      "precision": 0.9751166407465007,
+      "recall": 0.6966666666666667
+    },
+    {
+      "method": "mutual",
+      "threshold": 0.7000000000000001,
+      "tp": 627,
+      "fp": 16,
+      "fn": 273,
+      "precision": 0.9751166407465007,
+      "recall": 0.6966666666666667
+    },
+    {
+      "method": "conservative",
+      "threshold": 0.7000000000000001,
+      "tp": 627,
+      "fp": 14,
+      "fn": 273,
+      "precision": 0.9781591263650546,
+      "recall": 0.6966666666666667
+    },
+    {
+      "method": "tangent",
+      "threshold": 0.8,
+      "tp": 0,
+      "fp": 5,
+      "fn": 900,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "method": "mutual",
+      "threshold": 0.8,
+      "tp": 0,
+      "fp": 5,
+      "fn": 900,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "method": "conservative",
+      "threshold": 0.8,
+      "tp": 0,
+      "fp": 5,
+      "fn": 900,
+      "precision": 0.0,
+      "recall": 0.0
+    }
+  ],
+  "precision_at_recall_80": {
+    "tangent": 0.9646583007360879,
+    "mutual": 0.9646583007360879,
+    "conservative": 0.9708277203434265
+  }
+}

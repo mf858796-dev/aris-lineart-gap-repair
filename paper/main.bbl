@@ -1,0 +1,92 @@
+\begin{thebibliography}{13}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Bessmeltsev and Solomon(2019)]{polyvector}
+Mikhail Bessmeltsev and Justin Solomon.
+\newblock {Vectorization of Line Drawings via Polyvector Fields}.
+\newblock \emph{ACM Transactions on Graphics}, 38\penalty0 (1):\penalty0 1--12,
+  2019.
+
+\bibitem[Canny(1986)]{canny}
+John Canny.
+\newblock {A Computational Approach to Edge Detection}.
+\newblock \emph{IEEE Transactions on Pattern Analysis and Machine
+  Intelligence}, PAMI-8\penalty0 (6):\penalty0 679--698, 1986.
+
+\bibitem[Favreau et~al.(2016)Favreau, Lafarge, and Bousseau]{fidelity}
+Jean-Dominique Favreau, Florent Lafarge, and Adrien Bousseau.
+\newblock {Fidelity vs. simplicity: a global approach to line drawing
+  vectorization}.
+\newblock \emph{ACM Transactions on Graphics}, 35\penalty0 (4):\penalty0 1--10,
+  2016.
+
+\bibitem[Gerstner et~al.(2026)Gerstner, Magne, and Sorkine-Hornung]{involution}
+Philipp Gerstner, Tanguy Magne, and Olga Sorkine-Hornung.
+\newblock {Stroke Vectorization via Involution Prediction}.
+\newblock In \emph{Proceedings of the Symposium on Vision, Modeling and
+  Visualization}. Eurographics Association, 2026.
+
+\bibitem[{Google Creative Lab}()]{googlequickdraw}
+{Google Creative Lab}.
+\newblock The quick, draw! dataset.
+\newblock Official dataset repository.
+\newblock Accessed December 13, 2026.
+
+\bibitem[Ha and Eck(2017)]{sketchrnn}
+David Ha and Douglas Eck.
+\newblock {A Neural Representation of Sketch Drawings}.
+\newblock arXiv:1704.03477, 2017.
+
+\bibitem[Li et~al.(2020)Li, Luk{\'a}{\v c}, Gharbi, and Ragan-Kelley]{diffvg}
+Tzu-Mao Li, Michal Luk{\'a}{\v c}, Micha{\"e}l Gharbi, and Jonathan
+  Ragan-Kelley.
+\newblock {Differentiable Vector Graphics Rasterization for Editing and
+  Learning}.
+\newblock \emph{ACM Transactions on Graphics}, 39\penalty0 (6):\penalty0
+  193:1--193:15, 2020.
+
+\bibitem[Ma et~al.(2022)Ma, Zhou, Xu, Sun, Filev, Orlov, Fu, and Shi]{live}
+Xu Ma, Yuqian Zhou, Xingqian Xu, Bin Sun, Valerii Filev, Nikita Orlov, Yun Fu,
+  and Humphrey Shi.
+\newblock {Towards Layer-Wise Image Vectorization}.
+\newblock In \emph{{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition (CVPR)}}, pages 16314--16323, 2022.
+
+\bibitem[Puhachov et~al.(2021)Puhachov, Neveu, Chien, and
+  Bessmeltsev]{keypoint}
+Ivan Puhachov, William Neveu, Edward Chien, and Mikhail Bessmeltsev.
+\newblock {Keypoint-driven line drawing vectorization via PolyVector flow}.
+\newblock \emph{ACM Transactions on Graphics}, 40\penalty0 (6):\penalty0 1--17,
+  2021.
+
+\bibitem[Selinger(2003)]{potrace}
+Peter Selinger.
+\newblock {Potrace: A Polygon-Based Tracing Algorithm}.
+\newblock Technical report, Technical report, 2003.
+
+\bibitem[Williams and Jacobs(1997)]{williams1997stochastic}
+Lance~R. Williams and David~W. Jacobs.
+\newblock Stochastic completion fields: A neural model of illusory contour
+  shape and salience.
+\newblock \emph{Neural Computation}, 9\penalty0 (4):\penalty0 837--858, 1997.
+
+\bibitem[Yan et~al.(2024)Yan, Li, Aneja, Fisher, Simo-Serra, and
+  Gingold]{deepvec}
+Chuan Yan, Yong Li, Deepali Aneja, Matthew Fisher, Edgar Simo-Serra, and Yotam
+  Gingold.
+\newblock {Deep Sketch Vectorization via Implicit Surface Extraction}.
+\newblock \emph{ACM Transactions on Graphics}, 43\penalty0 (4):\penalty0 1--13,
+  2024.
+
+\bibitem[Yin et~al.(2022)Yin, Liu, Lin, Vining, Rhodin, and
+  Sheffer]{sketchconnectivity}
+Jerry Yin, Chenxi Liu, Rebecca Lin, Nicholas Vining, Helge Rhodin, and Alla
+  Sheffer.
+\newblock Detecting viewer-perceived intended vector sketch connectivity.
+\newblock \emph{ACM Transactions on Graphics}, 41\penalty0 (4), 2022.
+
+\end{thebibliography}

@@ -1,0 +1,44 @@
+{
+  "split": "test",
+  "source_count": 300,
+  "image_count": 300,
+  "config": {
+    "max_distance": 18.0,
+    "tangent_steps": 8,
+    "min_cosine": 0.5,
+    "threshold": 0.1,
+    "margin": 0.05,
+    "closing_radius": 5
+  },
+  "radii": [
+    4
+  ],
+  "seeds": [
+    0
+  ],
+  "methods": [
+    "tangent",
+    "mutual",
+    "conservative"
+  ],
+  "wall_seconds": 2.0838563442230225,
+  "arguments": {
+    "split": "test",
+    "limit": 0,
+    "workers": 6,
+    "config": "configs/sweep_1.json",
+    "output": "results/sweep_1.csv",
+    "radii": "4",
+    "seeds": "0",
+    "intact": false,
+    "methods": "tangent,mutual,conservative",
+    "examples": false
+  },
+  "predictor_input": "observed raster only",
+  "protocol": "v2-simple-path-audited",
+  "source_hashes": {
+    "repair.py": "3d0f88f54461a36424b45f7f3d3664711a4e3e7d37aba71fc456729d9225c8ad",
+    "benchmark.py": "ccc3ceca6085f22f8ee55a95ad76ae250c32d14ba014d1c68ad332302562f491",
+    "prepare_data.py": "e1348de978260686a7f19d18a1b097ff849492011fab9470db885667b8242bf9"
+  }
+}

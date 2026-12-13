@@ -1,0 +1,20 @@
+{
+  "repository": "https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep",
+  "commit": "ae2e4ae49d12ed8cce01f4927c43c7ade97271df",
+  "skills": [
+    {
+      "source": "skills/skills-codex/experiment-plan/SKILL.md",
+      "sha256": "61812df053fd8717cccb248fcabec3863f930eaedba03463bc059294dcc3863a"
+    },
+    {
+      "source": "skills/skills-codex/experiment-bridge/SKILL.md",
+      "sha256": "313f6e881ecc9c7a6978f4c07ffbade47d0dc89e8d2fe2fc6ed6e36d7f852e7a"
+    },
+    {
+      "source": "skills/skills-codex/auto-review-loop/SKILL.md",
+      "sha256": "f692afb22092ed71c55a01ebca0b02054b8637512763cdf4ef8545737e579ef9"
+    }
+  ],
+  "review_independence": "same-family",
+  "acceptance_status": "provisional"
+}

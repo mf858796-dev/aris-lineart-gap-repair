@@ -1,0 +1,48 @@
+{
+  "split": "test",
+  "source_count": 300,
+  "image_count": 3000,
+  "config": {
+    "max_distance": 14.0,
+    "tangent_steps": 8,
+    "min_cosine": 0.5,
+    "threshold": 0.25,
+    "margin": 0.05,
+    "closing_radius": 3
+  },
+  "radii": [
+    2,
+    4,
+    6
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "methods": [
+    "tangent",
+    "matching",
+    "mutual"
+  ],
+  "wall_seconds": 11.93987226486206,
+  "arguments": {
+    "split": "test",
+    "limit": 0,
+    "workers": 6,
+    "config": "configs\\d14_t25.json",
+    "output": "results\\test_group2.csv",
+    "radii": "2,4,6",
+    "seeds": "0,1,2",
+    "intact": true,
+    "methods": "tangent,matching,mutual",
+    "examples": true
+  },
+  "predictor_input": "observed raster only",
+  "protocol": "v2-simple-path-audited",
+  "source_hashes": {
+    "repair.py": "3d0f88f54461a36424b45f7f3d3664711a4e3e7d37aba71fc456729d9225c8ad",
+    "benchmark.py": "ccc3ceca6085f22f8ee55a95ad76ae250c32d14ba014d1c68ad332302562f491",
+    "prepare_data.py": "e1348de978260686a7f19d18a1b097ff849492011fab9470db885667b8242bf9"
+  }
+}

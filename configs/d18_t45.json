@@ -1,0 +1,8 @@
+{
+  "max_distance": 18.0,
+  "tangent_steps": 8,
+  "min_cosine": 0.5,
+  "threshold": 0.45,
+  "margin": 0.05,
+  "closing_radius": 5
+}

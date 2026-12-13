@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "test_rows": 27000,
+  "unique_test_cases_with_method": 27000,
+  "source_drawings": 300,
+  "development_sources": 100,
+  "cited_references": 13,
+  "actual_source_hashes_verified": true,
+  "corruption_accounting_verified": true,
+  "headline_counts": {
+    "tp": 7783,
+    "fp": 722,
+    "fn": 317,
+    "f1": 0.937428485395965
+  },
+  "core_tests": "python -m unittest discover -s tests",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional"
+}

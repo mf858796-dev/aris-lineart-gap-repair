@@ -1,0 +1,18 @@
+{
+  "run_id": "run_20261213_lineart_v2",
+  "round": 1,
+  "status": "completed",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "coursework_assessment": {
+    "score": 8,
+    "verdict": "almost"
+  },
+  "cvpr_novelty_assessment": {
+    "score": 3,
+    "verdict": "not ready"
+  },
+  "scope": "Internal provisional review, not an official course grade or venue decision.",
+  "pending_experiments": [],
+  "package_validation": "See results/package_validation.json for final delivery checks."
+}

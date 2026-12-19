@@ -80,6 +80,8 @@ Six CPU workers are used for the parallel stages. Timings depend on the machine.
 
 To compile the paper, run `tectonic -X compile main.tex --keep-logs --keep-intermediates` from `paper/`. The author kit files are included. A first-time TeX installation may need to fetch packages. To check a local build, run `python src/validate_artifacts.py --tex-log` from the root. The minimal dependencies are in [requirements.txt](requirements.txt). The [environment snapshot](requirements-lock.txt) also lists optional PDF tooling.
 
+To make a submission bundle from a Git checkout, run `python src/finalize_delivery.py`. The script packages the committed PDF, source ZIP and SHA-256 sums under `submission/<short-commit>/`, keeping each revision separate.
+
 ## Workflow and attribution
 
 The initial study used ARIS planning, implementation and review instructions [pinned here](third_party/ARIS_PROVENANCE.json). The archived [internal review](review-stage/REVIEW_03_RESULTS.md) concerns the **initial** version only. The follow-up was designed after observing the initial intact damage rate. Its [protocol](aris-logs/EXTENSION_PLAN.md) distinguishes the primary contrast from exploratory diagnostics. See [revision notes](aris-logs/REVISION.md) for changes and remaining limitations.

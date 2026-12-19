@@ -14,12 +14,12 @@ def main():
     ap.add_argument("--revision", default="HEAD", help="Git revision to archive")
     args = ap.parse_args()
     revision = subprocess.check_output(
-        ["git", "rev-parse", "--verify", "--end-of-options", args.revision + "^{tree}"],
+        ["git", "rev-parse", "--verify", "--end-of-options", args.revision + "^{commit}"],
         cwd=ROOT,
         text=True,
     ).strip()
-    dest = ROOT / "submission"
-    dest.mkdir(exist_ok=True)
+    dest = ROOT / "submission" / revision[:8]
+    dest.mkdir(parents=True, exist_ok=True)
     source = dest / "ARIS_LineArt_Source.zip"
     paper = dest / "ARIS_LineArt_Experimental_Paper.pdf"
     subprocess.run(
@@ -31,13 +31,14 @@ def main():
         payload = archive.read("paper/main.pdf")
         if archive.testzip() is not None or not payload.startswith(b"%PDF"):
             raise ValueError("Incomplete archive or invalid paper")
-        paper.write_bytes(payload)
+        if not paper.exists() or paper.read_bytes() != payload:
+            paper.write_bytes(payload)
     hashes = [
         f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.name}"
         for path in (paper, source)
     ]
     (dest / "SHA256SUMS.txt").write_bytes(("\n".join(hashes) + "\n").encode())
-    print(*hashes, sep="\n")
+    print(dest, *hashes, sep="\n")
 
 
 if __name__ == "__main__":

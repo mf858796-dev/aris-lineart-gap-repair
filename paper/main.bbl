@@ -1,9 +1,33 @@
-\begin{thebibliography}{13}
+\begin{thebibliography}{18}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[{ARIS contributors}(n.d.)]{aris}
+{ARIS contributors}.
+\newblock {ARIS} research workflow for coding agents.
+\newblock
+  \url{https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep}, n.d.
+\newblock Revision ae2e4ae49d12.
+
+\bibitem[Asrin et~al.(2025)Asrin, Zainuddin, and Nurtanio]{drg}
+Siera~Maulida Asrin, Zahir Zainuddin, and Ingrid Nurtanio.
+\newblock Deterministic robust gap-closing for animation line-art colorization.
+\newblock In \emph{5th International Conference of Science and Information
+  Technology in Smart Administration (ICSINTESA)}, pages 61--66, 2025.
+
+\bibitem[Bates et~al.(2023)Bates, Cand{\`e}s, Lei, Romano, and Sesia]{bates}
+Stephen Bates, Emmanuel Cand{\`e}s, Lihua Lei, Yaniv Romano, and Matteo Sesia.
+\newblock Testing for outliers with conformal p-values.
+\newblock \emph{The Annals of Statistics}, 51\penalty0 (1):\penalty0 149--178,
+  2023.
+
+\bibitem[Bemis and {Feather contributors}(n.d.)]{feather}
+Cole Bemis and {Feather contributors}.
+\newblock {Feather} icons, version 4.29.2.
+\newblock \url{https://github.com/feathericons/feather/tree/v4.29.2}, n.d.
 
 \bibitem[Bessmeltsev and Solomon(2019)]{polyvector}
 Mikhail Bessmeltsev and Justin Solomon.
@@ -30,10 +54,10 @@ Philipp Gerstner, Tanguy Magne, and Olga Sorkine-Hornung.
 \newblock In \emph{Proceedings of the Symposium on Vision, Modeling and
   Visualization}. Eurographics Association, 2026.
 
-\bibitem[{Google Creative Lab}()]{googlequickdraw}
+\bibitem[{Google Creative Lab}(n.d.)]{googlequickdraw}
 {Google Creative Lab}.
-\newblock The quick, draw! dataset.
-\newblock Official dataset repository.
+\newblock {The Quick, Draw! Dataset}.
+\newblock \url{https://github.com/googlecreativelab/quickdraw-dataset}, n.d.
 \newblock Accessed December 13, 2026.
 
 \bibitem[Ha and Eck(2017)]{sketchrnn}
@@ -48,6 +72,11 @@ Tzu-Mao Li, Michal Luk{\'a}{\v c}, Micha{\"e}l Gharbi, and Jonathan
   Learning}.
 \newblock \emph{ACM Transactions on Graphics}, 39\penalty0 (6):\penalty0
   193:1--193:15, 2020.
+
+\bibitem[Liu and Bessmeltsev(2025)]{sketchsurvey}
+Chenxi Liu and Mikhail Bessmeltsev.
+\newblock State-of-the-art report in sketch processing.
+\newblock \emph{Computer Graphics Forum}, 44\penalty0 (2), 2025.
 
 \bibitem[Ma et~al.(2022)Ma, Zhou, Xu, Sun, Filev, Orlov, Fu, and Shi]{live}
 Xu Ma, Yuqian Zhou, Xingqian Xu, Bin Sun, Valerii Filev, Nikita Orlov, Yun Fu,
@@ -66,7 +95,7 @@ Ivan Puhachov, William Neveu, Edward Chien, and Mikhail Bessmeltsev.
 \bibitem[Selinger(2003)]{potrace}
 Peter Selinger.
 \newblock {Potrace: A Polygon-Based Tracing Algorithm}.
-\newblock Technical report, Technical report, 2003.
+\newblock \url{https://potrace.sourceforge.net/potrace.pdf}, 2003.
 
 \bibitem[Williams and Jacobs(1997)]{williams1997stochastic}
 Lance~R. Williams and David~W. Jacobs.

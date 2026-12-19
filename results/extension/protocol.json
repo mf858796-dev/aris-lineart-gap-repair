@@ -1,0 +1,71 @@
+{
+  "sources": {
+    "QuickDraw": 300,
+    "Feather": 287
+  },
+  "excluded_source_radii": [
+    {
+      "domain": "Feather",
+      "key_id": "icon-more-horizontal",
+      "radius": 2,
+      "available": 0
+    },
+    {
+      "domain": "Feather",
+      "key_id": "icon-more-horizontal",
+      "radius": 4,
+      "available": 0
+    },
+    {
+      "domain": "Feather",
+      "key_id": "icon-more-horizontal",
+      "radius": 6,
+      "available": 0
+    },
+    {
+      "domain": "Feather",
+      "key_id": "icon-more-vertical",
+      "radius": 2,
+      "available": 0
+    },
+    {
+      "domain": "Feather",
+      "key_id": "icon-more-vertical",
+      "radius": 4,
+      "available": 0
+    },
+    {
+      "domain": "Feather",
+      "key_id": "icon-more-vertical",
+      "radius": 6,
+      "available": 0
+    }
+  ],
+  "seed": 0,
+  "tangent": {
+    "max_distance": 14.0,
+    "tangent_steps": 8,
+    "min_cosine": 0.5,
+    "threshold": 0.25,
+    "margin": 0.05,
+    "closing_radius": 3
+  },
+  "cer": {
+    "max_distance": 18.0,
+    "tangent_steps": 8,
+    "min_cosine": 0.5,
+    "threshold": 0.05,
+    "margin": 0.05,
+    "closing_radius": 5
+  },
+  "sha256": {
+    "src/repair.py": "bd183427fc2ea9ff51599d94cee10726279d551dbfafbb389f04a8c1041f26e4",
+    "src/benchmark.py": "c3b3f808bcb86f2fbb4a266f178e83a976da2bfdbbfcbd87fdc98cee84f09f65",
+    "src/extension.py": "b4616f0b70be1be4e14e23ceb30f5e8d01e2a5335ce8e1f4445f714403ae48b7",
+    "src/gating.py": "969d1d24190ae4bcf0800a81144296337eadb0865b986db21e5aaae00b20f5a0",
+    "src/prepare_extension.py": "4a8713c8fb951ab8b516a1bdc78cebc5e561f9d46dd36c3748912623d2e9a870",
+    "data/extension/manifest.json": "006d4071b0e490d54d459575e15457d50e88421003a86e724d302e63feff7fec",
+    "results/extension/cases.csv": "ee4abd9d2b0eb8eca81968241f690be6a8e3f953a786b0e6746cb1d67d512c1b",
+    "results/extension/calibration.json": "c968e31172da803556524c4eda73c3aed73087170c2b64cb0690c7bc70bc1b0a"
+  }
+}

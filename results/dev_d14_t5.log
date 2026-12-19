@@ -1,7 +1,7 @@
 50/300 images, 1.4s
-100/300 images, 1.9s
-150/300 images, 2.3s
-200/300 images, 2.7s
-250/300 images, 3.2s
-300/300 images, 3.7s
-{'split': 'dev', 'source_count': 100, 'image_count': 300, 'config': {'max_distance': 14.0, 'tangent_steps': 8, 'min_cosine': 0.5, 'threshold': 0.05, 'margin': 0.05, 'closing_radius': 3}, 'radii': [2, 4, 6], 'seeds': [0], 'methods': ['none', 'closing', 'distance', 'tangent', 'matching', 'mutual', 'conservative', 'no_margin', 'no_obstacle'], 'wall_seconds': 3.7640023231506348, 'arguments': {'split': 'dev', 'limit': 0, 'workers': 6, 'config': 'configs\\d14_t5.json', 'output': 'results\\dev_d14_t5.csv', 'radii': '2,4,6', 'seeds': '0', 'intact': False, 'methods': 'none,closing,distance,tangent,matching,mutual,conservative,no_margin,no_obstacle', 'examples': False}, 'predictor_input': 'observed raster only', 'protocol': 'v2-simple-path-audited', 'source_hashes': {'repair.py': '3d0f88f54461a36424b45f7f3d3664711a4e3e7d37aba71fc456729d9225c8ad', 'benchmark.py': 'ccc3ceca6085f22f8ee55a95ad76ae250c32d14ba014d1c68ad332302562f491', 'prepare_data.py': 'e1348de978260686a7f19d18a1b097ff849492011fab9470db885667b8242bf9'}}
+100/300 images, 1.8s
+150/300 images, 2.1s
+200/300 images, 2.5s
+250/300 images, 2.9s
+300/300 images, 3.3s
+{'split': 'dev', 'source_count': 100, 'image_count': 300, 'config': {'max_distance': 14.0, 'tangent_steps': 8, 'min_cosine': 0.5, 'threshold': 0.05, 'margin': 0.05, 'closing_radius': 3}, 'radii': [2, 4, 6], 'seeds': [0], 'methods': ['none', 'closing', 'distance', 'tangent', 'matching', 'mutual', 'conservative', 'no_margin', 'no_obstacle'], 'wall_seconds': 3.401667594909668, 'arguments': {'split': 'dev', 'limit': 0, 'workers': 6, 'config': 'configs\\d14_t5.json', 'output': 'results\\dev_d14_t5.csv', 'radii': '2,4,6', 'seeds': '0', 'intact': False, 'methods': 'none,closing,distance,tangent,matching,mutual,conservative,no_margin,no_obstacle', 'examples': False}, 'predictor_input': 'observed raster only', 'protocol': 'v2-simple-path-audited', 'source_hashes': {'repair.py': 'bd183427fc2ea9ff51599d94cee10726279d551dbfafbb389f04a8c1041f26e4', 'benchmark.py': 'c3b3f808bcb86f2fbb4a266f178e83a976da2bfdbbfcbd87fdc98cee84f09f65', 'prepare_data.py': '617b9cc34a3c55d6d97ec92be04a5b1a71c75a9d71f0fe700e2f19b38caa1f00'}}

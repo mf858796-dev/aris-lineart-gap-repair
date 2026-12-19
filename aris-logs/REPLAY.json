@@ -1,0 +1,13 @@
+{
+  "compared_with": "2bf155f",
+  "rows_matched": {
+    "test_group": 27000,
+    "dev_d": 24300,
+    "sweep_": 8100
+  },
+  "ignored": [
+    "runtime_ms",
+    "endpoint count only for the no-repair baseline, now measured instead of hardcoded as zero"
+  ],
+  "all_other_csv_fields_equal": true
+}

@@ -1,10 +1,22 @@
 {
   "status": "passed",
-  "source": "git archive extracted into independent directory",
-  "regression_tests": 7,
+  "source": "Git archive extracted into a separate directory, using the existing Python environment",
+  "commands": [
+    "python src/reproduce.py",
+    "tectonic -X compile main.tex --keep-logs --keep-intermediates (from paper/)",
+    "python src/validate_artifacts.py --tex-log",
+    "python src/lineart.py results/extension/example_3.png output --mode image --level 5 --already-thin"
+  ],
+  "regression_tests": 13,
+  "original_test_rows": 27000,
+  "extension_rows": 36873,
+  "svg_cases": 585,
   "summary_recomputed_identically": true,
-  "pdf_pages": 9,
+  "matched_latex_tables": 10,
+  "matching_demo_files": 5,
+  "pdf_pages": 10,
   "compiled_pdf_text_identical": true,
+  "compiled_pdf_render_identical_dpi": 96,
   "source_hash_validation": "passed",
-  "heldout_rows": 27000
+  "released_pdf_sha256": "deb582ccd261db343be53639c0e4faf989d9108e00c1d10086f2b8dac5a0b3a4"
 }

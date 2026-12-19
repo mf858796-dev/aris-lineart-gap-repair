@@ -1,0 +1,26 @@
+{
+  "QuickDraw": {
+    "n": 300,
+    "polylines": 18276,
+    "vertices_before": 305363,
+    "vertices_after": 159745,
+    "disagreement": 0,
+    "intersection": 281456,
+    "predicted": 281456,
+    "reference": 281456,
+    "reduction": 0.4768685138671024,
+    "render_f1": 1.0
+  },
+  "Feather": {
+    "n": 285,
+    "polylines": 3501,
+    "vertices_before": 196031,
+    "vertices_after": 57711,
+    "disagreement": 0,
+    "intersection": 191887,
+    "predicted": 191887,
+    "reference": 191887,
+    "reduction": 0.7056026852895716,
+    "render_f1": 1.0
+  }
+}

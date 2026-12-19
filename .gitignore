@@ -19,3 +19,5 @@ submission/
 paper/compile_output.txt
 !aris-logs/*.log
 !results/*.log
+.ruff_cache/
+output/

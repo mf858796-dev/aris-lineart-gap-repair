@@ -1,0 +1,59 @@
+{
+  "input": "example_3.png",
+  "width": 256,
+  "height": 256,
+  "light_ink": false,
+  "threshold": 0,
+  "already_thin": true,
+  "mode": "image",
+  "level_percent": 5,
+  "strict_cutoff": 0.6585586784146317,
+  "config": {
+    "max_distance": 18.0,
+    "tangent_steps": 8,
+    "min_cosine": 0.5,
+    "threshold": 0.05,
+    "margin": 0.05,
+    "closing_radius": 5
+  },
+  "endpoints": 10,
+  "added_pixels": 21,
+  "polylines": 441,
+  "vertices_before": 2176,
+  "vertices_after": 1497,
+  "bridges": [
+    {
+      "start_xy": [
+        96,
+        134
+      ],
+      "end_xy": [
+        96,
+        144
+      ],
+      "score": 0.7574651283969664
+    },
+    {
+      "start_xy": [
+        83,
+        22
+      ],
+      "end_xy": [
+        89,
+        28
+      ],
+      "score": 0.6503509584610925
+    },
+    {
+      "start_xy": [
+        146,
+        47
+      ],
+      "end_xy": [
+        138,
+        53
+      ],
+      "score": 0.571507085088734
+    }
+  ]
+}

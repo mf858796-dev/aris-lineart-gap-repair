@@ -29,7 +29,7 @@
     "no_margin",
     "no_obstacle"
   ],
-  "wall_seconds": 3.6947388648986816,
+  "wall_seconds": 3.257113218307495,
   "arguments": {
     "split": "dev",
     "limit": 0,
@@ -45,8 +45,8 @@
   "predictor_input": "observed raster only",
   "protocol": "v2-simple-path-audited",
   "source_hashes": {
-    "repair.py": "3d0f88f54461a36424b45f7f3d3664711a4e3e7d37aba71fc456729d9225c8ad",
-    "benchmark.py": "ccc3ceca6085f22f8ee55a95ad76ae250c32d14ba014d1c68ad332302562f491",
-    "prepare_data.py": "e1348de978260686a7f19d18a1b097ff849492011fab9470db885667b8242bf9"
+    "repair.py": "bd183427fc2ea9ff51599d94cee10726279d551dbfafbb389f04a8c1041f26e4",
+    "benchmark.py": "c3b3f808bcb86f2fbb4a266f178e83a976da2bfdbbfcbd87fdc98cee84f09f65",
+    "prepare_data.py": "617b9cc34a3c55d6d97ec92be04a5b1a71c75a9d71f0fe700e2f19b38caa1f00"
   }
 }
